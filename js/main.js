@@ -219,3 +219,25 @@ function openPrinnthubModal() {
         </div>
     `;
 }
+
+function openParkingCnnModal() {
+    modal.style.display = "block";
+    modalBody.innerHTML = `
+        <h2 style="color: var(--accent-color); margin-bottom: 1rem;">Parking Spot Detection (CNN)</h2>
+        <div style="color: var(--text-secondary); line-height: 1.6;">
+            <img src="assets/images/projects/parking_cnn.jpg" alt="CNN Parking Spot Detection" style="width: 100%; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid var(--card-border);">
+            <p style="margin-bottom: 1rem;">A deep learning computer vision pipeline using a Convolutional Neural Network (CNN) to automatically detect whether parking spaces in an image are <strong>free</strong> or <strong>occupied</strong>.</p>
+            <ul style="margin-bottom: 1.5rem; padding-left: 1.2rem;">
+                <li style="margin-bottom: 0.5rem;"><strong>ROI Extraction:</strong> Crops individual parking slot regions from overhead or angled camera frames.</li>
+                <li style="margin-bottom: 0.5rem;"><strong>CNN Classification:</strong> Multi-layer convolutional network (Conv2D, ReLU, MaxPooling, Dense) trained for binary classification (<em>Free</em> vs. <em>Occupied</em>).</li>
+                <li><strong>Visual Output:</strong> Overlays color-coded bounding boxes and confidence scores directly onto the image.</li>
+            </ul>
+            <div class="tech-stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">CNN / Deep Learning</span>
+                <span class="tech-tag">Computer Vision</span>
+                <span class="tech-tag">Image Classification</span>
+            </div>
+        </div>
+    `;
+}

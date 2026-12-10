@@ -279,6 +279,128 @@ section {
     box-shadow: 0 0 10px var(--accent-color);
 }
 
+/* Parallel Timeline Branch (e.g. UCF & Marshall Plan alongside Fibionic/prINNthub) */
+.timeline-parallel-section {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    margin-bottom: 3rem;
+}
+
+.timeline-main-col {
+    width: 50%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 17rem;
+}
+
+.timeline-main-col .timeline-node {
+    width: 100%;
+    left: 0;
+}
+
+.timeline-branch-col {
+    width: 50%;
+    position: relative;
+    padding: 2.2rem 0 15rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2rem;
+}
+
+.timeline-branch-track {
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    bottom: -4.1rem;
+    width: 1.8rem;
+    border-top: 3px solid rgba(0, 255, 204, 0.5);
+    border-right: 3px solid rgba(0, 255, 204, 0.5);
+    border-top-right-radius: 20px;
+    pointer-events: none;
+}
+
+.branch-origin-connector {
+    position: absolute;
+    bottom: -1.4rem;
+    left: calc(1.8rem - 3px);
+    width: 1.35rem;
+    height: 1.4rem;
+    border-left: 3px solid rgba(0, 255, 204, 0.5);
+    border-bottom: 3px solid rgba(0, 255, 204, 0.5);
+    border-bottom-left-radius: 14px;
+}
+
+.branch-junction {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    box-shadow: 0 0 8px rgba(0, 255, 204, 0.7);
+}
+
+.branch-junction.top {
+    left: -5px;
+    top: -6px;
+}
+
+.branch-junction.origin {
+    right: -5px;
+    bottom: -6px;
+}
+
+.timeline-node.branch-node {
+    width: 100%;
+    left: 0;
+    margin-bottom: 0;
+}
+
+.timeline-node.branch-node::after {
+    left: calc(-1.7rem - 9.5px);
+}
+
+.timeline-node.scholarship-node::after {
+    border-color: #fbbf24;
+}
+
+.timeline-node.scholarship-node:hover::after {
+    background: #fbbf24;
+    box-shadow: 0 0 10px #fbbf24;
+}
+
+.scholarship-card {
+    border-color: rgba(251, 191, 36, 0.35);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.06), rgba(15, 23, 42, 0.75));
+}
+
+.scholarship-card:hover {
+    border-color: rgba(251, 191, 36, 0.65);
+}
+
+.scholarship-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.7rem;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.45rem;
+}
+
+.scholarship-node .timeline-date {
+    color: #fbbf24;
+}
+
 .timeline-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -652,6 +774,43 @@ footer {
     .timeline-node.left::after,
     .timeline-node.right::after {
         left: -8px;
+    }
+
+    .timeline-parallel-section {
+        display: flex;
+        flex-direction: column-reverse;
+        margin-bottom: 2.5rem;
+    }
+
+    .timeline-main-col,
+    .timeline-branch-col {
+        width: 100%;
+    }
+
+    .timeline-main-col {
+        padding-top: 0;
+    }
+
+    .timeline-branch-col {
+        padding: 1.5rem 0 1.5rem 2.5rem;
+        margin-bottom: 1.5rem;
+        gap: 1.5rem;
+    }
+
+    .timeline-branch-track {
+        width: 1.2rem;
+        top: 0.25rem;
+        bottom: 0.25rem;
+        border-bottom: 3px solid rgba(0, 255, 204, 0.5);
+        border-bottom-right-radius: 16px;
+    }
+
+    .branch-origin-connector {
+        display: none;
+    }
+
+    .timeline-node.branch-node::after {
+        left: calc(-1.3rem - 9.5px);
     }
     
     .timeline-header {
